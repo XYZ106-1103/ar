@@ -52,8 +52,8 @@ archive-talk/
 #    supabase/migrations/0002_hardening.sql
 #    supabase/migrations/0003_add_friend.sql
 
-# 2) 환경 변수
-cp .env.example .env.local   # URL, anon key, service_role key 입력
+# 2) Supabase 접속 정보
+# src/lib/supabase/config.ts 에 Supabase URL / anon 키 입력 (service_role 키는 필요 없음)
 
 # 3) 실행
 npm install
@@ -71,9 +71,9 @@ npm run dev                  # http://localhost:3000
 
 1. 이 폴더를 GitHub 저장소에 push (`.env.local` 은 `.gitignore` 로 제외됨)
 2. Render 대시보드 > **New > Blueprint** → 저장소 선택 → `render.yaml` 이 자동 인식됨
-3. 환경 변수 3개 입력: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`
+3. 환경 변수 입력 없음 (Supabase 접속 정보는 `src/lib/supabase/config.ts` 에 있음)
 4. Apply → 빌드(`npm ci && npm run build`) 후 `https://archive-talk-xxxx.onrender.com` 으로 접속
 
-- `NEXT_PUBLIC_*` 값은 빌드 시점에 번들에 포함됩니다. 값을 바꾸면 **Manual Deploy > Clear build cache & deploy** 로 다시 빌드하세요.
+- Supabase 프로젝트를 바꾸려면 `config.ts` 를 고쳐 다시 push 하세요. **service_role 키는 이 앱에서 쓰지 않으니 저장소에 절대 넣지 마세요.**
 - Free 플랜은 15분간 요청이 없으면 슬립되어 첫 접속이 30초~1분 걸립니다. 상시 사용이면 `plan: starter` 로 바꾸세요.
 - Supabase **Authentication > URL Configuration** 의 Site URL 을 Render 주소로 바꿔 두세요 (비밀번호 재설정 메일 등의 링크에 사용).
