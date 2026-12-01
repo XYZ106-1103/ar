@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Download, EyeOff } from "lucide-react";
 import clsx from "clsx";
 import { formatBytes, formatListTime } from "@/lib/format";
+import { NAV_FORWARD } from "@/lib/transitions";
 import type { DocumentRow } from "@/types/db";
 
 export function DocumentList({ docs, compact, roomNames }: {
@@ -12,7 +13,7 @@ export function DocumentList({ docs, compact, roomNames }: {
     <ul className={clsx("divide-y divide-line", !compact && "rounded-lg border border-line")}>
       {docs.map((d) => (
         <li key={d.id} className={clsx("flex items-center gap-3", compact ? "py-2.5" : "px-4 py-3")}>
-          <Link href={`/documents/${d.id}`} className="min-w-0 flex-1">
+          <Link href={`/documents/${d.id}`} transitionTypes={NAV_FORWARD} className="min-w-0 flex-1">
             <p className="flex items-center gap-1 truncate text-sm font-medium">
               {d.is_hidden && <EyeOff className="size-3.5 shrink-0 text-sub" />}
               {d.title}
