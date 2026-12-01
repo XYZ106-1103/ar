@@ -9,6 +9,7 @@ import { createClient } from "@/lib/supabase/client";
 import { Avatar } from "@/components/ui/Avatar";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { formatListTime } from "@/lib/format";
+import { NAV_FORWARD } from "@/lib/transitions";
 import type { RoomListItem } from "@/types/db";
 
 export function ChatList({ initialRooms }: { initialRooms: RoomListItem[] }) {
@@ -67,6 +68,7 @@ export function ChatList({ initialRooms }: { initialRooms: RoomListItem[] }) {
           <li key={r.id}>
             <Link
               href={`/chats/${r.id}`}
+              transitionTypes={NAV_FORWARD}
               className={clsx(
                 "flex items-center gap-3 px-4 py-2.5 hover:bg-[#f8f8f8]",
                 r.id === activeId && "md:bg-[#f0f0f0]",

@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/client";
 import { Avatar } from "@/components/ui/Avatar";
 import { AddFriendDialog } from "@/components/chat/AddFriendDialog";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { NAV_FORWARD } from "@/lib/transitions";
 import type { Profile, RoomType } from "@/types/db";
 
 export function FriendList({ me, friends }: { me: Profile; friends: Profile[] }) {
@@ -20,7 +21,7 @@ export function FriendList({ me, friends }: { me: Profile; friends: Profile[] })
   const openDirect = async (friendId: string) => {
     const { data, error } = await supabase.rpc("get_or_create_direct_room", { p_other: friendId });
     if (error) return alert(error.message);
-    router.push(`/chats/${data}`);
+    router.push(`/chats/${data}`, { transitionTypes: NAV_FORWARD });
   };
 
   const createRoom = async (type: Exclude<RoomType, "direct">) => {
@@ -28,7 +29,7 @@ export function FriendList({ me, friends }: { me: Profile; friends: Profile[] })
     if (!name) return;
     const { data, error } = await supabase.rpc("create_group_room", { p_name: name, p_member_ids: picked, p_type: type });
     if (error) return alert(error.message);
-    router.push(`/chats/${data}`);
+    router.push(`/chats/${data}`, { transitionTypes: NAV_FORWARD });
   };
 
   return (

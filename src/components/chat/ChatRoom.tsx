@@ -8,6 +8,7 @@ import { useRealtimeMessages } from "@/hooks/useRealtimeMessages";
 import { useDocumentUpload } from "@/hooks/useDocumentUpload";
 import { canUploadDocument } from "@/lib/permissions";
 import { formatDateDivider } from "@/lib/format";
+import { NAV_BACK } from "@/lib/transitions";
 import { MessageBubble } from "./MessageBubble";
 import { MessageInput } from "./MessageInput";
 import { RoomDrawer } from "./RoomDrawer";
@@ -81,7 +82,7 @@ export function ChatRoom({ room, me, myRole, initialMembers, initialMessages }: 
     <div className="relative flex h-full flex-col bg-chat-bg">
       {/* 헤더 */}
       <header className="flex h-14 shrink-0 items-center gap-2 bg-chat-bg/95 px-2 backdrop-blur md:h-16 md:px-4">
-        <Link href="/chats" className="p-1 md:hidden" aria-label="뒤로">
+        <Link href="/chats" transitionTypes={NAV_BACK} className="p-1 md:hidden" aria-label="뒤로">
           <ChevronLeft className="size-7" />
         </Link>
         <h2 className="min-w-0 flex-1 truncate text-[17px] font-semibold">
