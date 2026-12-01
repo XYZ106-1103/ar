@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 import type { Message } from "@/types/db";
+import { SUPABASE_ANON_KEY } from "@/lib/supabase/config";
 
 export type UploadState =
   | { status: "idle" }
@@ -21,7 +22,7 @@ function putWithProgress(url: string, file: File, onProgress: (p: number) => voi
     const xhr = new XMLHttpRequest();
     xhr.open("PUT", url);
     xhr.setRequestHeader("x-upsert", "false"); // 덮어쓰기 금지 → 기존 파일 보존
-    xhr.setRequestHeader("apikey", process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
+    xhr.setRequestHeader("apikey", SUPABASE_ANON_KEY);
     xhr.upload.onprogress = (e) => e.lengthComputable && onProgress(e.loaded / e.total);
     xhr.onload = () => (xhr.status < 300 ? resolve() : reject(new Error(xhr.responseText || `HTTP ${xhr.status}`)));
     xhr.onerror = () => reject(new Error("네트워크 오류"));
