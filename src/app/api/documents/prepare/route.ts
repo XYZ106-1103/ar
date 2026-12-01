@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { forbidden, getRoomContext } from "@/lib/auth";
-import { createServiceClient } from "@/lib/supabase/server";
 import { canUploadDocument } from "@/lib/permissions";
 import { buildStoragePath, MAX_FILE_BYTES } from "@/lib/storage-path";
 
@@ -32,8 +31,8 @@ export async function POST(req: Request) {
   }
 
   const path = buildStoragePath(roomId, docId, version, fileName);
-  const admin = createServiceClient();
-  const { data, error } = await admin.storage.from("documents").createSignedUploadUrl(path);
+  // 사용자 세션으로 발급 → Storage INSERT 정책(방 관리자)이 한 번 더 검증한다
+  const { data, error } = await ctx.supabase.storage.from("documents").createSignedUploadUrl(path);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 
   return NextResponse.json({
