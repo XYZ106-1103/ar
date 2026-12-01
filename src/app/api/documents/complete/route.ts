@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { forbidden, getRoomContext } from "@/lib/auth";
-import { createServiceClient } from "@/lib/supabase/server";
 import { canUploadDocument } from "@/lib/permissions";
 import { isPathOf, MAX_FILE_BYTES } from "@/lib/storage-path";
 
@@ -38,9 +37,9 @@ export async function POST(req: Request) {
   if (!isPathOf(path, roomId, documentId, version)) return forbidden("경로가 올바르지 않습니다.");
 
   // 실제로 파일이 올라갔는지 확인하고, 크기는 클라이언트 값이 아닌 Storage 메타데이터를 사용
-  const admin = createServiceClient();
+  // 사용자 세션으로 조회 → Storage SELECT 정책상 방 관리자는 자기 방 파일을 볼 수 있다
   const slash = path.lastIndexOf("/");
-  const { data: files } = await admin.storage
+  const { data: files } = await ctx.supabase.storage
     .from("documents")
     .list(path.slice(0, slash), { search: path.slice(slash + 1), limit: 10 });
   const obj = files?.find((f) => f.name === path.slice(slash + 1));
