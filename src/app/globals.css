@@ -47,5 +47,60 @@ body {
   clip-path: polygon(0 0, 100% 0, 0 100%);
 }
 
+/*
+ * 화면 전환 (모바일 전용, 메신저 앱의 push / pop 동선)
+ *  - nav-forward : 새 화면이 오른쪽에서 덮으며 들어오고, 이전 화면은 왼쪽으로 살짝 밀리며 어두워진다.
+ *  - nav-back    : 현재 화면이 오른쪽으로 빠지고, 이전 화면이 제자리로 돌아온다.
+ * 데스크톱(2단 화면)에서는 애니메이션 없이 바로 바뀐다.
+ * 타입은 src/lib/transitions.ts, 적용 범위는 루트 레이아웃의 <ViewTransition> 참고.
+ */
+:root {
+  --nav-duration: 320ms;
+  --nav-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* 전환 중에도 탭/클릭이 막히지 않도록 */
+::view-transition { pointer-events: none; }
+
+::view-transition-old(.nav-forward),
+::view-transition-new(.nav-forward),
+::view-transition-old(.nav-back),
+::view-transition-new(.nav-back) {
+  animation: none;
+  mix-blend-mode: normal; /* 기본 크로스페이드의 plus-lighter 합성 해제 (겹친 화면이 하얗게 뜨는 현상 방지) */
+}
+
+@media (max-width: 767px) {
+  ::view-transition-old(.nav-forward) {
+    animation: var(--nav-duration) var(--nav-ease) both nav-push-out;
+  }
+  ::view-transition-new(.nav-forward) {
+    animation: var(--nav-duration) var(--nav-ease) both nav-push-in;
+    box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12);
+  }
+  ::view-transition-old(.nav-back) {
+    z-index: 1; /* 나가는 화면이 위에서 빠져나가도록 */
+    animation: var(--nav-duration) var(--nav-ease) both nav-pop-out;
+    box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12);
+  }
+  ::view-transition-new(.nav-back) {
+    animation: var(--nav-duration) var(--nav-ease) both nav-pop-in;
+  }
+}
+
+@keyframes nav-push-in  { from { transform: translateX(100%); } }
+@keyframes nav-push-out { to   { transform: translateX(-30%); filter: brightness(0.85); } }
+@keyframes nav-pop-out  { to   { transform: translateX(100%); } }
+@keyframes nav-pop-in   { from { transform: translateX(-30%); filter: brightness(0.85); } }
+
+/* 기기 설정에서 "동작 줄이기"를 켠 사용자는 애니메이션 없이 전환 */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
+}
+
 .scrollbar-thin::-webkit-scrollbar { width: 6px; }
 .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(0,0,0,.2); border-radius: 3px; }
